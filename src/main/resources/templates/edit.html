@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{layout :: layout(~{::content})}">
+<head>
+    <title>Edit Book</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0">
+                            <i class="fas fa-edit me-2"></i>Edit Book
+                            <small class="float-end mt-1">ID: <span th:text="${book.id}"></span></small>
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/books/update/{id}(id=${book.id})}" th:object="${book}" method="post" id="editForm">
+                            
+                            <!-- Title Field -->
+                            <div class="mb-3">
+                                <label for="title" class="form-label fw-bold">
+                                    <i class="fas fa-heading me-2 text-warning"></i>Book Title *
+                                </label>
+                                <input type="text" class="form-control" id="title" th:field="*{title}" required>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                            </div>
+
+                            <!-- Author Field -->
+                            <div class="mb-3">
+                                <label for="author" class="form-label fw-bold">
+                                    <i class="fas fa-user me-2 text-warning"></i>Author *
+                                </label>
+                                <input type="text" class="form-control" id="author" th:field="*{author}" required>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
+                            </div>
+
+                            <!-- ISBN Field -->
+                            <div class="mb-3">
+                                <label for="isbn" class="form-label fw-bold">
+                                    <i class="fas fa-barcode me-2 text-warning"></i>ISBN *
+                                </label>
+                                <input type="text" class="form-control" id="isbn" th:field="*{isbn}" required>
+                                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></div>
+                            </div>
+
+                            <!-- Category & Price Row -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="category" class="form-label fw-bold">
+                                        <i class="fas fa-folder me-2 text-warning"></i>Category *
+                                    </label>
+                                    <select class="form-select" id="category" th:field="*{category}" required>
+                                        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
+                                                th:selected="${cat == book.category}"></option>
+                                    </select>
+                                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="price" class="form-label fw-bold">
+										<i class="fas fa-money-bill-wave me-2 text-warning"></i>Price (KSh) *
+                                    </label>
+                                    <input type="number" class="form-control" id="price" 
+                                           th:field="*{price}" step="0.01" min="0" required>
+                                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Publication Date -->
+                            <div class="mb-4">
+                                <label for="publicationDate" class="form-label fw-bold">
+                                    <i class="fas fa-calendar me-2 text-warning"></i>Publication Date
+                                </label>
+                                <input type="date" class="form-control" id="publicationDate" th:field="*{publicationDate}">
+                            </div>
+
+                            <!-- Timestamps Info -->
+                            <div class="row text-muted small mb-4 bg-light p-3 rounded">
+                                <div class="col-md-6">
+                                    <i class="fas fa-plus-circle me-2"></i>
+                                    Created: <span th:text="${#temporals.format(book.createdAt, 'dd/MM/yyyy HH:mm')}"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <i class="fas fa-sync me-2"></i>
+                                    Last Updated: <span th:text="${#temporals.format(book.updatedAt, 'dd/MM/yyyy HH:mm')}"></span>
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="d-flex justify-content-between pt-3 border-top">
+                                <a th:href="@{/}" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-times me-2"></i>Cancel
+                                </a>
+                                <div>
+                                    <button type="button" class="btn btn-danger btn-lg me-2" th:onclick="'confirmDelete(' + ${book.id} + ')'">
+                                        <i class="fas fa-trash me-2"></i>Delete
+                                    </button>
+                                    <button type="submit" class="btn btn-warning btn-lg text-white">
+                                        <i class="fas fa-save me-2"></i>Update Book
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
